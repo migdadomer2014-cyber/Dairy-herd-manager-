@@ -1,5 +1,4 @@
-
-name: Build Dairy Herd Manager
+name: Inspect Dairy Herd Manager
 
 on:
   workflow_dispatch:
@@ -12,8 +11,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract source
-        run: |
-          unzip -q DairyHerdManager_Source.zip
+        run: unzip -q DairyHerdManager_Source.zip
 
       - name: Show Android build settings
         run: |
