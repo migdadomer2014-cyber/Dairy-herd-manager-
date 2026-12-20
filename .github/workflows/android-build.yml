@@ -1,16 +1,28 @@
+
 name: Build Dairy Herd Manager
 
 on:
   workflow_dispatch:
 
 jobs:
-  build:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check project files
+      - name: Extract source
         run: |
-          ls -la
-          unzip -l DairyHerdManager_Source.zip | head -40
+          unzip -q DairyHerdManager_Source.zip
+
+      - name: Show Android build settings
+        run: |
+          cd DairyHerdManager
+          echo "===== ROOT BUILD ====="
+          cat build.gradle
+          echo "===== SETTINGS ====="
+          cat settings.gradle
+          echo "===== APP BUILD ====="
+          cat app/build.gradle
+          echo "===== GRADLE PROPERTIES ====="
+          cat gradle.properties
