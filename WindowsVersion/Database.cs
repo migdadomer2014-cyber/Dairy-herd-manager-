@@ -23,7 +23,14 @@ namespace DairyHerdManager.Windows
             connection.Open();
 
             string sql = @"
-                CREATE TABLE IF NOT EXISTS Cows (
+                CREATE TABLE IF NOT EXISTS Cows (CREATE TABLE IF NOT EXISTS VaccinationReminders (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    CowId INTEGER NOT NULL,
+    VaccineName TEXT NOT NULL,
+    DueDate TEXT NOT NULL,
+    IsCompleted INTEGER DEFAULT 0,
+    FOREIGN KEY (CowId) REFERENCES Cows(Id)
+);
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     EarTag TEXT NOT NULL UNIQUE,
                     Name TEXT,
