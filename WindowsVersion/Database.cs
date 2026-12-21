@@ -1,4 +1,6 @@
 using Microsoft.Data.Sqlite;
+using System;
+using System.IO;
 
 namespace DairyHerdManager.Windows
 {
@@ -6,7 +8,8 @@ namespace DairyHerdManager.Windows
     {
         private static readonly string Folder =
             Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                Environment.GetFolderPath(
+                    Environment.SpecialFolder.LocalApplicationData),
                 "DairyHerdManager");
 
         private static readonly string DatabasePath =
@@ -19,18 +22,14 @@ namespace DairyHerdManager.Windows
         {
             Directory.CreateDirectory(Folder);
 
-            using var connection = new SqliteConnection(ConnectionString);
+            using var connection =
+                new SqliteConnection(ConnectionString);
+
             connection.Open();
 
             string sql = @"
-                CREATE TABLE IF NOT EXISTS Cows (CREATE TABLE IF NOT EXISTS VaccinationReminders (
-    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-    CowId INTEGER NOT NULL,
-    VaccineName TEXT NOT NULL,
-    DueDate TEXT NOT NULL,
-    IsCompleted INTEGER DEFAULT 0,
-    FOREIGN KEY (CowId) REFERENCES Cows(Id)
-);
+
+                CREATE TABLE IF NOT EXISTS Cows (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     EarTag TEXT NOT NULL UNIQUE,
                     Name TEXT,
@@ -80,6 +79,25 @@ namespace DairyHerdManager.Windows
                     Notes TEXT,
                     FOREIGN KEY (CowId) REFERENCES Cows(Id)
                 );
+
+                CREATE TABLE IF NOT EXISTS VaccinationReminders (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    CowId INTEGER NOT NULL,
+                    VaccineName TEXT NOT NULL,
+                    DueDate TEXT NOT NULL,
+                    IsCompleted INTEGER DEFAULT 0,
+                    FOREIGN KEY (CowId) REFERENCES Cows(Id)
+                );
+
+                CREATE TABLE IF NOT EXISTS FeedingRecords (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    GroupName TEXT NOT NULL,
+                    FeedName TEXT NOT NULL,
+                    RecordDate TEXT NOT NULL,
+                    QuantityKg REAL NOT NULL,
+                    Notes TEXT
+                );
+
             ";
 
             using var command = connection.CreateCommand();
